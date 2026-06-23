@@ -13,6 +13,12 @@ WMS_VERSION: Final = "1.3.0"
 # WMS 1.3.0 with EPSG:4326 uses lat,lon axis order.
 WMS_CRS: Final = "EPSG:4326"
 
+# Interactive map (Leaflet) view. The viewer opens centred on the Home
+# Assistant home location rather than the whole continent, and renders HiDPI
+# (retina) tiles so the imagery looks sharp on modern displays.
+MAP_DEFAULT_ZOOM: Final = 6
+MAP_MAX_ZOOM: Final = 9
+
 # Pixel width of the rendered images. Height is derived per-region from the
 # bounding-box aspect ratio so the map is not stretched.
 IMAGE_WIDTH: Final = 1024

@@ -98,6 +98,49 @@ You can change continents, countries, layers, and the refresh interval at any ti
 - Use a **conditional card** to surface the **Dust** or **Convection** view only when a companion hazard sensor (planned, Copernicus CAMS) reports an incoming event.
 - Trigger **automations** (e.g. a mobile notification) off those hazard sensors once available.
 
+### Example dashboard
+
+A complete [sections view](https://www.home-assistant.io/dashboards/sections/) that combines the interactive map, a couple of image entities, and the air-quality tiles. Add it as a new view (**Edit dashboard** → **＋ Add view** → **Edit in YAML**) and adjust the `entity` ids to the regions and layers you enabled:
+
+```yaml
+type: sections
+title: Satellite
+path: satellite
+icon: mdi:satellite-variant
+max_columns: 4
+sections:
+  - title: Interactive map
+    type: grid
+    cards:
+      - type: iframe
+        url: /api/skywatch/map
+        aspect_ratio: 75%
+        grid_options:
+          columns: full
+  - title: Europe
+    type: grid
+    cards:
+      - type: picture-entity
+        entity: image.skywatch_europe_geo_colour
+        name: Geo Colour
+        show_state: false
+      - type: picture-entity
+        entity: image.skywatch_europe_dust
+        name: Dust
+        show_state: false
+  - title: Air quality
+    type: grid
+    cards:
+      - type: tile
+        entity: sensor.skywatch_air_quality_dust
+      - type: tile
+        entity: sensor.skywatch_air_quality_pm10
+      - type: tile
+        entity: binary_sensor.skywatch_air_quality_dust_hazard
+```
+
+> The `image` entity ids follow the pattern `image.skywatch_<region>_<layer>` (e.g. `image.skywatch_romania_natural_colour`). Open **Developer Tools → States** and filter by `skywatch` to see the exact ids for your configuration.
+
 ## License
 
 This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.

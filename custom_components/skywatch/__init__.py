@@ -82,7 +82,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: SkyWatchConfigEntry) -> 
     entry.runtime_data = SkyWatchRuntimeData(imagery=imagery, air_quality=air_quality)
 
     if not hass.data.get(_MAP_VIEW_REGISTERED):
-        hass.http.register_view(SkyWatchMapView(layers, regions))
+        hass.http.register_view(
+            SkyWatchMapView(
+                layers,
+                regions,
+                latitude=hass.config.latitude,
+                longitude=hass.config.longitude,
+            )
+        )
         hass.data[_MAP_VIEW_REGISTERED] = True
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)

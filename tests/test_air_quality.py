@@ -22,10 +22,12 @@ def test_current_hour_index_picks_last_past_hour() -> None:
     assert _current_hour_index([future, future]) == 0
 
 
-def test_map_render_includes_layers_and_bounds() -> None:
-    """The viewer HTML embeds the configured layer ids and a fit-bounds call."""
-    view = SkyWatchMapView(["dust"], ["europe"])
+def test_map_render_centers_on_location() -> None:
+    """The viewer HTML centres on the configured coordinates with the layer id."""
+    view = SkyWatchMapView(["dust"], ["europe"], latitude=45.65, longitude=25.6)
     html = view._render()
     assert "msg_fes:rgb_dust" in html
     assert "L.tileLayer.wms" in html
-    assert "fitBounds" in html
+    assert "setView" in html
+    assert "detectRetina" in html
+    assert "45.65" in html
