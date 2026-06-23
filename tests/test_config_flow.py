@@ -5,8 +5,9 @@ from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 
 from custom_components.skywatch.const import (
+    CONF_CONTINENTS,
+    CONF_COUNTRIES,
     CONF_LAYERS,
-    CONF_REGIONS,
     CONF_SCAN_INTERVAL_HOURS,
     DOMAIN,
 )
@@ -23,7 +24,8 @@ async def test_user_flow_creates_entry(hass: HomeAssistant) -> None:
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"],
         {
-            CONF_REGIONS: ["europe"],
+            CONF_CONTINENTS: ["europe"],
+            CONF_COUNTRIES: ["romania"],
             CONF_LAYERS: ["geocolour"],
             CONF_SCAN_INTERVAL_HOURS: 3,
         },
@@ -31,27 +33,29 @@ async def test_user_flow_creates_entry(hass: HomeAssistant) -> None:
 
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["title"] == "SkyWatch"
-    assert result["data"][CONF_REGIONS] == ["europe"]
+    assert result["data"][CONF_CONTINENTS] == ["europe"]
+    assert result["data"][CONF_COUNTRIES] == ["romania"]
     assert result["data"][CONF_LAYERS] == ["geocolour"]
     assert result["data"][CONF_SCAN_INTERVAL_HOURS] == 3
 
 
 async def test_user_flow_requires_regions(hass: HomeAssistant) -> None:
-    """An empty region selection surfaces a validation error."""
+    """An empty continent and country selection surfaces a validation error."""
     result = await hass.config_entries.flow.async_init(
         DOMAIN, context={"source": config_entries.SOURCE_USER}
     )
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"],
         {
-            CONF_REGIONS: [],
+            CONF_CONTINENTS: [],
+            CONF_COUNTRIES: [],
             CONF_LAYERS: ["geocolour"],
             CONF_SCAN_INTERVAL_HOURS: 3,
         },
     )
 
     assert result["type"] is FlowResultType.FORM
-    assert result["errors"] == {CONF_REGIONS: "no_regions"}
+    assert result["errors"] == {CONF_CONTINENTS: "no_regions"}
 
 
 async def test_single_instance_only(hass: HomeAssistant) -> None:
@@ -62,7 +66,8 @@ async def test_single_instance_only(hass: HomeAssistant) -> None:
     await hass.config_entries.flow.async_configure(
         first["flow_id"],
         {
-            CONF_REGIONS: ["europe"],
+            CONF_CONTINENTS: ["europe"],
+            CONF_COUNTRIES: ["romania"],
             CONF_LAYERS: ["geocolour"],
             CONF_SCAN_INTERVAL_HOURS: 3,
         },

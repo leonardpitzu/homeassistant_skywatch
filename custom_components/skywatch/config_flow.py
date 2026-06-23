@@ -22,21 +22,28 @@ from homeassistant.helpers.selector import (
 )
 
 from .const import (
+    CONF_CONTINENTS,
+    CONF_COUNTRIES,
     CONF_LAYERS,
-    CONF_REGIONS,
     CONF_SCAN_INTERVAL_HOURS,
+    CONTINENTS,
+    COUNTRIES,
+    DEFAULT_CONTINENTS,
+    DEFAULT_COUNTRIES,
     DEFAULT_LAYERS,
-    DEFAULT_REGIONS,
     DOMAIN,
     LAYERS,
     MAX_SCAN_INTERVAL_HOURS,
     MIN_SCAN_INTERVAL_HOURS,
-    REGIONS,
 )
 
-_REGION_OPTIONS = [
+_CONTINENT_OPTIONS = [
     SelectOptionDict(value=key, label=str(meta["name"]))
-    for key, meta in REGIONS.items()
+    for key, meta in CONTINENTS.items()
+]
+_COUNTRY_OPTIONS = [
+    SelectOptionDict(value=key, label=str(meta["name"]))
+    for key, meta in COUNTRIES.items()
 ]
 _LAYER_OPTIONS = [
     SelectOptionDict(value=key, label=name) for key, (_, name) in LAYERS.items()
@@ -48,11 +55,21 @@ def _schema(defaults: dict[str, Any]) -> vol.Schema:
     return vol.Schema(
         {
             vol.Required(
-                CONF_REGIONS,
-                default=defaults.get(CONF_REGIONS, DEFAULT_REGIONS),
+                CONF_CONTINENTS,
+                default=defaults.get(CONF_CONTINENTS, DEFAULT_CONTINENTS),
             ): SelectSelector(
                 SelectSelectorConfig(
-                    options=_REGION_OPTIONS,
+                    options=_CONTINENT_OPTIONS,
+                    multiple=True,
+                    mode=SelectSelectorMode.LIST,
+                )
+            ),
+            vol.Required(
+                CONF_COUNTRIES,
+                default=defaults.get(CONF_COUNTRIES, DEFAULT_COUNTRIES),
+            ): SelectSelector(
+                SelectSelectorConfig(
+                    options=_COUNTRY_OPTIONS,
                     multiple=True,
                     mode=SelectSelectorMode.LIST,
                 )
@@ -91,6 +108,16 @@ def _normalise(user_input: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _validate(user_input: dict[str, Any]) -> dict[str, str]:
+    """Return field errors for an invalid selection, empty if valid."""
+    errors: dict[str, str] = {}
+    if not user_input[CONF_CONTINENTS] and not user_input[CONF_COUNTRIES]:
+        errors[CONF_CONTINENTS] = "no_regions"
+    elif not user_input[CONF_LAYERS]:
+        errors[CONF_LAYERS] = "no_layers"
+    return errors
+
+
 class SkyWatchConfigFlow(ConfigFlow, domain=DOMAIN):
     """Handle the SkyWatch config flow."""
 
@@ -104,11 +131,8 @@ class SkyWatchConfigFlow(ConfigFlow, domain=DOMAIN):
         errors: dict[str, str] = {}
 
         if user_input is not None:
-            if not user_input[CONF_REGIONS]:
-                errors[CONF_REGIONS] = "no_regions"
-            elif not user_input[CONF_LAYERS]:
-                errors[CONF_LAYERS] = "no_layers"
-            else:
+            errors = _validate(user_input)
+            if not errors:
                 return self.async_create_entry(
                     title="SkyWatch",
                     data=_normalise(user_input),
@@ -137,11 +161,8 @@ class SkyWatchOptionsFlow(OptionsFlow):
         errors: dict[str, str] = {}
 
         if user_input is not None:
-            if not user_input[CONF_REGIONS]:
-                errors[CONF_REGIONS] = "no_regions"
-            elif not user_input[CONF_LAYERS]:
-                errors[CONF_LAYERS] = "no_layers"
-            else:
+            errors = _validate(user_input)
+            if not errors:
                 return self.async_create_entry(
                     title="", data=_normalise(user_input)
                 )

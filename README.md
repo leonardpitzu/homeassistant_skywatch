@@ -8,14 +8,22 @@ A custom [Home Assistant](https://www.home-assistant.io/) integration that bring
 
 ### Image entities
 
-One `image` entity per selected **region × layer** combination (e.g. `image.europe_geo_colour`, `image.romania_dust`). Each entity caches the latest PNG locally and serves it to your dashboard — these are real images, **not** cameras.
+One `image` entity per selected **region × layer** combination (e.g. `image.europe_geo_colour`, `image.romania_dust`). A region is any **continent** or **country** you enable, so you can frame the view at whatever scale you like. Each entity caches the latest PNG locally and serves it to your dashboard — these are real images, **not** cameras.
 
-| Region | Bounding box |
+| Continent | Country |
 |---|---|
-| Europe | continental Europe |
-| Romania | national view |
-| Mediterranean | the basin |
-| Full Disc | the satellite full disc |
+| Europe | Romania |
+| Africa | Italy |
+| Middle East | Spain |
+| Mediterranean | France |
+| North Atlantic | Germany |
+| Full Disc | United Kingdom |
+| | Greece |
+| | Turkey |
+| | Poland |
+| | Portugal |
+
+Pick any combination of continents and countries — at least one of either is required.
 
 | Layer | EUMETView product |
 |---|---|
@@ -30,13 +38,33 @@ One `image` entity per selected **region × layer** combination (e.g. `image.eur
 
 Imagery is polled every **3 hours** by default (configurable, 1–24 h).
 
-### Roadmap
+### Interactive pan/zoom map
 
-| Feature | Source | State |
-|---|---|---|
-| Satellite imagery as `image` entities | EUMETView WMS | ✅ available |
-| Pan/zoom interactive map | EUMETView WMTS | 🚧 iterating |
-| Dust / air-quality hazard sensors | Copernicus CAMS | 🗺️ planned |
+The integration serves a self-contained Leaflet viewer that tiles EUMETView's
+WMS directly, so you can pan and zoom the live imagery. Add it to a dashboard
+with an **iframe** card:
+
+```yaml
+type: iframe
+url: /api/skywatch/map
+aspect_ratio: 75%
+```
+
+The layer switcher in the top-right lets you flip between your enabled layers.
+
+### Air-quality / dust hazard
+
+CAMS-backed (via the free, no-token Open-Meteo Air Quality API), sampled at your
+Home Assistant location:
+
+| Entity | Description |
+|---|---|
+| `sensor.skywatch_air_quality_pm10` | PM10 (µg/m³) |
+| `sensor.skywatch_air_quality_pm2_5` | PM2.5 (µg/m³) |
+| `sensor.skywatch_air_quality_dust` | Mineral dust (µg/m³) |
+| `sensor.skywatch_air_quality_aerosol_optical_depth` | Aerosol optical depth |
+| `binary_sensor.skywatch_air_quality_dust_hazard` | On when dust ≥ 50 µg/m³ |
+
 
 ## Installation
 
@@ -57,11 +85,11 @@ Imagery is polled every **3 hours** by default (configurable, 1–24 h).
 
 1. Go to **Settings** → **Devices & Services** → **Add Integration**.
 2. Search for **SkyWatch**.
-3. Select the **regions** and **imagery layers** you want, and a **refresh interval** — no credentials are needed (EUMETView data is public).
+3. Select the **continents** and/or **countries**, the **imagery layers** you want, and a **refresh interval** — no credentials are needed (EUMETView data is public).
 
 Only a single instance of the integration is allowed.
 
-You can change regions, layers, and the refresh interval at any time via **Settings** → **Devices & Services** → **SkyWatch** → **Configure**.
+You can change continents, countries, layers, and the refresh interval at any time via **Settings** → **Devices & Services** → **SkyWatch** → **Configure**.
 
 ## Dashboard ideas
 

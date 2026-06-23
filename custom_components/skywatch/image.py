@@ -6,7 +6,7 @@ from datetime import datetime
 
 from homeassistant.components.image import ImageEntity
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.device_info import DeviceInfo
+from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
@@ -21,7 +21,7 @@ async def async_setup_entry(
     async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Set up SkyWatch image entities from a config entry."""
-    coordinator = entry.runtime_data
+    coordinator = entry.runtime_data.imagery
     async_add_entities(
         SkyWatchImage(hass, coordinator, entry.entry_id, view)
         for view in coordinator.views
