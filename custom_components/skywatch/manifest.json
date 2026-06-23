@@ -1,0 +1,12 @@
+{
+  "domain": "skywatch",
+  "name": "SkyWatch",
+  "codeowners": ["@leonardpitzu"],
+  "config_flow": true,
+  "documentation": "https://github.com/leonardpitzu/homeassistant_skywatch",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/leonardpitzu/homeassistant_skywatch/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

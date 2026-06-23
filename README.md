@@ -1,0 +1,75 @@
+# SkyWatch for Home Assistant
+
+[![hacs_badge](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
+
+A custom [Home Assistant](https://www.home-assistant.io/) integration that brings free European Earth-observation data into Home Assistant — starting with live satellite imagery from EUMETSAT's [EUMETView](https://view.eumetsat.int/) WMS service: Geo Colour, Natural Colour, Dust, Airmass, and more, framed to your region and refreshed automatically. No account, API key, or token required.
+
+## Features
+
+### Image entities
+
+One `image` entity per selected **region × layer** combination (e.g. `image.europe_geo_colour`, `image.romania_dust`). Each entity caches the latest PNG locally and serves it to your dashboard — these are real images, **not** cameras.
+
+| Region | Bounding box |
+|---|---|
+| Europe | continental Europe |
+| Romania | national view |
+| Mediterranean | the basin |
+| Full Disc | the satellite full disc |
+
+| Layer | EUMETView product |
+|---|---|
+| Geo Colour | `mtg_fd:rgb_geocolour` |
+| Natural Colour | `msg_fes:rgb_natural` |
+| Natural Colour Enhanced | `msg_fes:rgb_naturalenhncd` |
+| Dust | `msg_fes:rgb_dust` |
+| Airmass | `msg_fes:rgb_airmass` |
+| Convection | `msg_fes:rgb_convection` |
+| Volcanic Ash | `msg_fes:rgb_ash` |
+| Fog / Low Clouds | `msg_fes:rgb_fog` |
+
+Imagery is polled every **3 hours** by default (configurable, 1–24 h).
+
+### Roadmap
+
+| Feature | Source | State |
+|---|---|---|
+| Satellite imagery as `image` entities | EUMETView WMS | ✅ available |
+| Pan/zoom interactive map | EUMETView WMTS | 🚧 iterating |
+| Dust / air-quality hazard sensors | Copernicus CAMS | 🗺️ planned |
+
+## Installation
+
+### HACS (recommended)
+
+1. Open HACS in your Home Assistant instance.
+2. Go to **Integrations** → **⋮** → **Custom repositories**.
+3. Add `https://github.com/leonardpitzu/homeassistant_skywatch` as an **Integration**.
+4. Search for **SkyWatch** and install it.
+5. Restart Home Assistant.
+
+### Manual
+
+1. Copy the `custom_components/skywatch` folder into your Home Assistant `config/custom_components/` directory.
+2. Restart Home Assistant.
+
+## Configuration
+
+1. Go to **Settings** → **Devices & Services** → **Add Integration**.
+2. Search for **SkyWatch**.
+3. Select the **regions** and **imagery layers** you want, and a **refresh interval** — no credentials are needed (EUMETView data is public).
+
+Only a single instance of the integration is allowed.
+
+You can change regions, layers, and the refresh interval at any time via **Settings** → **Devices & Services** → **SkyWatch** → **Configure**.
+
+## Dashboard ideas
+
+- Display each view with a [Picture Entity card](https://www.home-assistant.io/dashboards/picture-entity/) for a clean continent or regional snapshot.
+- Pair a wide **Europe Geo Colour** image with a tighter **Romania Dust** image side by side for context plus detail.
+- Use a **conditional card** to surface the **Dust** or **Convection** view only when a companion hazard sensor (planned, Copernicus CAMS) reports an incoming event.
+- Trigger **automations** (e.g. a mobile notification) off those hazard sensors once available.
+
+## License
+
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.

@@ -1,0 +1,38 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "SkyWatch",
+        "description": "Choose which regions and satellite imagery layers to show. Imagery comes from the free EUMETSAT EUMETView WMS service (no account needed).",
+        "data": {
+          "regions": "Regions",
+          "layers": "Imagery layers",
+          "scan_interval_hours": "Refresh interval (hours)"
+        }
+      }
+    },
+    "error": {
+      "no_regions": "Select at least one region.",
+      "no_layers": "Select at least one imagery layer."
+    },
+    "abort": {
+      "already_configured": "SkyWatch is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "SkyWatch options",
+        "data": {
+          "regions": "Regions",
+          "layers": "Imagery layers",
+          "scan_interval_hours": "Refresh interval (hours)"
+        }
+      }
+    },
+    "error": {
+      "no_regions": "Select at least one region.",
+      "no_layers": "Select at least one imagery layer."
+    }
+  }
+}
