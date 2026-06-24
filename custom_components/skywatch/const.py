@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from datetime import timedelta
 from typing import Final
 
 DOMAIN: Final = "skywatch"
@@ -34,7 +33,6 @@ AQ_VARIABLES: Final = ["pm10", "pm2_5", "dust", "aerosol_optical_depth"]
 # Dust concentration (µg/m³) at/above which the hazard binary sensor turns on.
 DUST_HAZARD_THRESHOLD: Final = 50.0
 
-DEFAULT_SCAN_INTERVAL: Final = timedelta(hours=3)
 MIN_SCAN_INTERVAL_HOURS: Final = 1
 MAX_SCAN_INTERVAL_HOURS: Final = 24
 
